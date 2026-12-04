@@ -81,9 +81,6 @@ Each input must fit in the program's signed integer type. The program reserves t
 | --- | --- |
 | x < 0 | y = ∑ (x + i)² + 5x, summing over i = 1, …, n |
 | x ≥ 0 | y = ∏ᵢ ∏ⱼ [i + x²/(i + j) − 3j], with i = 0, …, n and j = 1, …, n − 1 |
-
-The denominator `i + j` is at least 1 for every factor. For example, with `n = 2`, the calculator returns `−9` at `x = −2` and `−6` at `x = 0`.
-
 ### 3.3 Performance and capacity
 
 If the calculator processes `m` values of x, it stores `m` results. Each negative x takes `n` terms to calculate. Each x that is zero or positive takes `(n + 1)(n − 1)` factors. The lab sets no target for speed or memory use.
