@@ -6,6 +6,10 @@ Software Engineering laboratory project.
 Calculate the assigned mathematical expression for individual
 input values and for a range of values.
 
+## Documentation
+
+The software requirements specification is in the [GitHub Wiki](https://github.com/Sinfolke/software-engineering-labs/wiki).
+
 ## Technologies
 - C++
 - Git / GitHub
