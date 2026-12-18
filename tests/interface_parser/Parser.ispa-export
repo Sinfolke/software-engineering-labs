@@ -1,0 +1,13 @@
+ISPA_EXTERN 1
+header "Parser.h"
+module "base" "interface"
+symbol "base" "DASH" "Parser::Types::modules::base::DASH" "Parser::Exports::symbol_0"
+symbol "base" "EXIT_OPTION" "Parser::Types::modules::base::EXIT_OPTION" "Parser::Exports::symbol_1"
+symbol "base" "OPTION" "Parser::Types::modules::base::OPTION" "Parser::Exports::symbol_2"
+symbol "base" "WORD" "Parser::Types::modules::base::WORD" "Parser::Exports::symbol_3"
+symbol "base" "description" "Parser::Types::modules::base::description" "Parser::Exports::symbol_4"
+symbol "base" "exit" "Parser::Types::modules::base::exit" "Parser::Exports::symbol_5"
+symbol "base" "head" "Parser::Types::modules::base::head" "Parser::Exports::symbol_6"
+symbol "base" "interface" "Parser::Types::modules::base::interface" "Parser::Exports::symbol_7"
+symbol "base" "option" "Parser::Types::modules::base::option" "Parser::Exports::symbol_8"
+symbol "base" "options" "Parser::Types::modules::base::options" "Parser::Exports::symbol_9"

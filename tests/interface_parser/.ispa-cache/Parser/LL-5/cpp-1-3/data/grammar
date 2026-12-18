@@ -1,0 +1,86 @@
+LL metadata lowering v14 rule parameters and templates
+HYPHEN_MINUS
+Rule {
+   "-"
+  Data: EmptyDataBlock
+}
+modules.base.exit
+Rule {
+   modules::base::EXIT_OPTION
+  Data: EmptyDataBlock
+}
+modules.base.options
+Rule {
+  @  modules::base::option+;
+  Data: [RegularDataBlock: CllExpr]
+}
+main
+Rule {
+  @  modules::base::interface
+  Data: [RegularDataBlock: CllExpr]
+}
+modules.base.EXIT_OPTION
+Rule {
+   "0:"
+   ( ( "Exit"  "program") |  ( "return"  "back"))
+   "\n"
+  Data: EmptyDataBlock
+}
+modules.base.interface
+Rule {
+   modules::base::head
+   __WS?;
+   modules::base::description
+   __WS?;
+   modules::base::exit
+   __WS?;
+  @  modules::base::options
+  Data: TemplatedDataBlock(choices)
+}
+modules.base.DASH
+Rule {
+   "="
+  Data: EmptyDataBlock
+}
+modules.base.head
+Rule {
+   HYPHEN_MINUS+; =>c
+   __WS?;
+   modules::base::head::AUTO+;
+   __WS?;
+   HYPHEN_MINUS*; count(name:c)
+  Data: EmptyDataBlock
+}
+modules.base.WORD
+Rule {
+   [_a-zA-Z0-9]+;
+  Data: EmptyDataBlock
+}
+modules.base.OPTION
+Rule {
+  @  ( [1-9]  [0-9]*;)
+   ": "
+  @  [^\r\n]+;
+   "\n"
+  Data: TemplatedDataBlock(number, label)
+}
+__WS
+Rule {
+   [ \t\n\r\v\f]*;
+  Data: EmptyDataBlock
+}
+modules.base.description
+Rule {
+   modules::base::WORD+;
+  Data: EmptyDataBlock
+}
+modules.base.head.AUTO
+Rule {
+   [^\-]
+  Data: EmptyDataBlock
+}
+modules.base.option
+Rule {
+  @  modules::base::OPTION
+  Data: [RegularDataBlock: CllExpr]
+}

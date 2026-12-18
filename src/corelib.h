@@ -11,15 +11,15 @@
 #include <type_traits>
 
 
-inline auto output_candidate_for_input(const char* i, const char* hint = "", bool new_line = false) -> void {
-    std::cout << "Input '" << i << "' [" << hint << "]:" << (new_line ? "\n" : "");
+inline auto output_candidate_for_input(std::ostream& output, const char* i, const char* hint = "", bool new_line = false) -> void {
+    output << "Input '" << i << "' [" << hint << "]:" << (new_line ? "\n" : "");
 }
 template<typename T>
-auto gather_v(const char* i, T &v, const char* hint = "") -> void {
+auto gather_v(std::istream& input, std::ostream& output, const char* i, T &v, const char* hint = "") -> void {
     while (true) {
-        output_candidate_for_input(i, hint);
+        output_candidate_for_input(output, i, hint);
         std::string line;
-        if (!std::getline(std::cin, line)) return;
+        if (!std::getline(input, line)) return;
 
         T parsed{};
         const auto* begin = line.data();
@@ -31,15 +31,15 @@ auto gather_v(const char* i, T &v, const char* hint = "") -> void {
             v = parsed;
             return;
         }
-        std::cout << "Invalid integer; try again.\n";
+        output << "Invalid integer; try again.\n";
     }
 }
 template <typename... Hints, typename... Vars>
-bool parse_into_candidate(const std::tuple<Hints...>& hints, std::tuple<Vars&...> vars) {
+bool parse_into_candidate(std::istream& input_stream, const std::tuple<Hints...>& hints, std::tuple<Vars&...> vars) {
     static_assert(sizeof...(Hints) == sizeof...(Vars), "Number of hints must match number of variables.");
 
     std::string v;
-    if (!std::getline(std::cin, v)) return false;
+    if (!std::getline(input_stream, v)) return false;
 
     bool matched = false;
     std::string_view input{v};

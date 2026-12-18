@@ -1,0 +1,39 @@
+module base -> interface;
+
+HEADING:
+    '---' [^\r\n]+ '---' '\n'
+;
+
+INTRO_LINE:
+    '\n' | ([^\-\r\n] [^\r\n]*) '\n'
+;
+
+MENU_TITLE:
+    '--' [^\-\r\n]+ '--' '\n'
+;
+
+EXIT_OPTION:
+    '0: ' ('Exit program' | 'return back') '\n'
+;
+
+OPTION:
+    @ ([0-9]+) ': ' @ [^\r\n]+ '\n'
+    @{number, label}
+;
+
+option:
+    @ OPTION
+    @{value}
+;
+
+choices:
+    @ option+
+    @{options}
+;
+
+interface:
+    (HEADING INTRO_LINE*)?
+    MENU_TITLE EXIT_OPTION
+    @ choices
+    @{choices}
+;
